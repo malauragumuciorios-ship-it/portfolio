@@ -123,3 +123,7 @@ Revisar en 390 px, 768 px y 1440 px; comprobar navegación y ausencia de desplaz
 ## Documentos de Hospital El Tajibo
 
 Los PDF originales están en `public/documents/Hospital`. Sus enlaces, tamaños y descripciones se editan en `src/data/hospital.ts`, dentro de `documents`. Se abren a demanda; no se precargan. Conservan el material original completo y pesan aproximadamente 105 MB y 69 MB. El mayor archivo permanece por debajo del límite de 100 MiB de GitHub. La página inicial solo carga las imágenes necesarias, optimizadas con Next.js.
+
+## Idiomas
+
+Selector ES / EN en todas las páginas. La versión inglesa está en `/en` y conserva el proyecto actual al cambiar de idioma. Ver `docs/IDIOMAS.md` para editar las traducciones. Los planos y PDF originales mantienen el español y están identificados. No se utiliza un servicio de traducción de pago.

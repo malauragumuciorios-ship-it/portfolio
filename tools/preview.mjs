@@ -3,7 +3,10 @@ import http from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, extname, sep } from 'node:path';
-import { projects } from '../src/data/projects.ts';
+import { projects as spanishProjects } from '../src/data/projects.ts';
+import { englishProjects } from '../src/data/projects.en.ts';
+const english = process.argv.includes('--english');
+const projects = english ? englishProjects : spanishProjects;
 import { profile } from '../src/data/profile.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -45,12 +48,17 @@ document.querySelector('#preview-close').onclick=()=>modal.close();document.quer
 if (process.argv.includes('--export')) {
   const pages = new Map([['/',home()],['/proyectos',`<div class="shell page-content">${intro('PORTAFOLIO / PROYECTOS','Cuatro proyectos.<br/><em>Distintas escalas.</em>','Una selección académica en torno a la salud, la hospitalidad y la educación.')}${grid()}</div>`],['/sobre-mi',about()],['/cv',cv()],['/contacto',contact()],...projects.map(p=>['/proyectos/'+p.slug,projectPage(p)])]);
   const filename = path => path==='/' ? 'inicio.html' : path.replace(/^\//,'').replaceAll('/','-')+'.html';
-  const output = resolve(root,'vista-previa'); await mkdir(output,{recursive:true});
+  const output = resolve(root,english ? 'vista-previa/en' : 'vista-previa'); await mkdir(output,{recursive:true});
   const css=(await readFile(resolve(root,'src/app/globals.css'),'utf8')).replace("@import 'tailwindcss';",'');
+  const translations = JSON.parse(await readFile(resolve(root,'tools/translations.en.json'),'utf8'));
+  const translateHTML = html => Object.entries(translations).sort((a,b)=>b[0].length-a[0].length).reduce((text,[es,en])=>text.replaceAll(es,en).replaceAll(es.replaceAll('<br />','<br/>'),en.replaceAll('<br />','<br/>')),html);
   for(const [path,content] of pages) {
     let html=layout(content,path).replace('<link rel="stylesheet" href="/styles.css"/>',`<style>${css}</style>`).replace('<script src="/preview-client.js"></script>',`<script>${client}</script>`).replace('href="/icon.svg"','href="../src/app/icon.svg"');
     html=html.replaceAll('src="/images/','src="../public/images/').replaceAll('data-image="/images/','data-image="../public/images/').replaceAll('href="/documents/','href="../public/documents/');
     for(const route of [...pages.keys()].sort((a,b)=>b.length-a.length)) html=html.replaceAll(`href="${route}"`,`href="${filename(route)}"`);
+    const languageSwitch = '<div class="language-switch" role="group" aria-label="'+(english?'Website language':'Idioma del sitio')+'"><a href="'+(english?'../':'')+filename(path)+'" lang="es" hreflang="es"'+(!english?' aria-current="page"':'')+'>ES</a><span aria-hidden="true">/</span><a href="'+(english?'':'en/')+filename(path)+'" lang="en" hreflang="en"'+(english?' aria-current="page"':'')+'>EN</a></div>';
+    html=html.replace('</nav></header>','</nav>'+languageSwitch+'</header>');
+    if(english) html=translateHTML(html).replace('<html lang="es">','<html lang="en">').replaceAll('../public/','../../public/').replaceAll('../src/app/','../../src/app/');
     await writeFile(resolve(output,filename(path)),html);
   }
   for(const width of [390,768,1440]) await writeFile(resolve(output,`revision-${width}.html`),`<!doctype html><html lang="es"><meta charset="utf-8"><title>Revisión · ${width}px</title><body style="margin:0;background:#333;display:flex;justify-content:center"><iframe title="Portafolio a ${width} píxeles" src="inicio.html" style="width:${width}px;height:100vh;border:0;flex-shrink:0"></iframe></body></html>`);

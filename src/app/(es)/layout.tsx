@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
-import './globals.css';
+import '../globals.css';
 export const metadata: Metadata = {
   title: { default: 'María Laura Gumucio Rios | Arquitectura y Urbanismo', template: '%s | María Laura Gumucio Rios' },
   description: 'Portafolio de María Laura Gumucio Rios, graduada en Arquitectura y Urbanismo por UNIVALLE. Proyectos, representación arquitectónica y experiencia profesional en Bolivia.',

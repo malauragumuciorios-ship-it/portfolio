@@ -297,3 +297,10 @@ figcaption span { color:var(--muted); }
 .project-cover.has-original { aspect-ratio:auto; min-height:0; }
 .project-cover.has-original .cover-gallery,.project-cover.has-original .cover-gallery-inner,.project-cover.has-original figure,.project-cover.has-original .image-button { height:auto; }
 .project-cover.has-original .image-button img { height:auto!important; }
+
+/* Language selection */
+.language-switch { display:flex; align-items:center; gap:10px; margin-left:22px; font-size:13px; }
+.language-switch a { padding:10px 2px; color:var(--muted); }
+.language-switch a[aria-current="page"] { color:var(--ink); text-decoration:underline; text-underline-offset:5px; }
+.language-switch span { color:var(--line); }
+@media(max-width:760px) { .site-header nav { order:2; } .language-switch { order:1; margin-left:auto; } }
