@@ -1,4 +1,5 @@
 import { crefet } from './crefet.ts';
+import { hospital } from './hospital.ts';
 export type ProjectImage = {
   src?: string;
   alt: string;
@@ -13,6 +14,8 @@ export type Project = {
   year?: string; type: string; location?: string; studio: string;
   description: string; concept?: string; cover: ProjectImage;
   sections: ProjectSection[]; virtualTour?: string; featured?: boolean; editorialTitle?: string;
+  credits?: { label: string; value: string }[];
+  documents?: { title: string; src: string; description: string; sizeLabel: string }[];
 };
 const pending = (caption: string, width = 1600, height = 1000): ProjectImage => ({
   caption, alt: `${caption}: imagen original pendiente de incorporar`, width, height,
@@ -26,12 +29,7 @@ const technicalSections = (): ProjectSection[] => [
 ];
 export const projects: Project[] = [
   crefet,
-  {
-    slug: 'hospital', number: '02', name: 'HOSPITAL', subtitle: 'Arquitectura hospitalaria',
-    type: 'Salud', studio: 'Taller VIII · Proyecto académico',
-    description: 'Proyecto académico de arquitectura hospitalaria desarrollado en Taller VIII.',
-    cover: pending('Vista principal · Hospital', 1600, 1200), sections: technicalSections(),
-  },
+  hospital,
   {
     slug: 'lumna', number: '03', name: 'LÜMNA HOTEL', subtitle: 'Arquitectura, experiencia y bienestar',
     year: '2025', type: 'Hospitalidad', studio: 'Taller VII · Proyecto académico',

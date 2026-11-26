@@ -21,7 +21,7 @@ npm start
 
 Las dependencias usan rangos de versiones estables compatibles (Next.js 16, React 19, Tailwind 4 y TypeScript 5). Se incluye `package-lock.json` para fijar las versiones verificadas. En adelante, usar `npm ci`. No mezclar gestores de paquetes.
 
-**Estado de esta revisión:** CREFET incorpora 25 renders suministrados y 13 láminas de tesis. La compilación Next.js y la comprobación TypeScript pasaron. Se revisan escritorio, móvil y lightbox antes de entregar la vista previa. Los cambios se mantienen en `review/crefet` y no se suben a producción antes de la aprobación de la autora. Ver `docs/CREFET.md`.
+**Estado de esta revisión:** Hospital El Tajibo incorpora 17 renders y cinco láminas en galería, además de los dos PDF originales completos. Compilación Next.js y TypeScript: correctos. Los archivos de imágenes y documentos fueron comprobados. Esta sesión no dispone de control de navegador para verificar visualmente escritorio y móvil; revisar la vista previa antes de aprobar. La rama `review/hospital-el-tajibo` permanece sin publicar. Ver `docs/HOSPITAL.md`. CREFET conserva su posición de proyecto destacado.
 
 ## 2. Organización
 
@@ -38,7 +38,7 @@ tools/                    Vista previa local sin dependencias
 
 ## 3. Cambiar textos e imágenes
 
-Editar `src/data/projects.ts`; el contenido de CREFET está separado en `src/data/crefet.ts`. Cada proyecto tiene nombre, descripción, año opcional, tipología, portada, secciones y recorrido virtual opcional. Los textos generales están en las páginas correspondientes; los datos personales, en `src/data/profile.ts`.
+Editar `src/data/projects.ts`; los contenidos de CREFET y Hospital El Tajibo están separados en `src/data/crefet.ts` y `src/data/hospital.ts`. Cada proyecto tiene nombre, descripción, año opcional, tipología, portada, secciones y recorrido virtual opcional. Los textos generales están en las páginas correspondientes; los datos personales, en `src/data/profile.ts`.
 
 Copiar las imágenes originales a `public/images/CREFET`, `Hospital`, `Lumna` o `Noble-Crest`. Reemplazar un marcador en los datos:
 
@@ -57,7 +57,7 @@ Usar las dimensiones reales. Las galerías conservan la proporción original y p
 
 El lightbox está preparado para imágenes reales: clic para ampliar; Tab para recorrer controles; Escape para cerrar; flechas izquierda/derecha para cambiar. Los marcadores no se abren porque no representan documentación real.
 
-No se han inventado edificios, planos, fechas o experiencia. El año de Hospital está pendiente de confirmar. Las descripciones técnicas adicionales pueden añadirse en `sections[].text` y `concept`. Para un recorrido virtual, incorporar `virtualTour: 'https://...'`.
+No se han inventado edificios, planos, fechas o experiencia. Hospital El Tajibo corresponde a 2025 y fue desarrollado por María Laura Gumucio Rios y Nicole Vargas Peterson. Las descripciones técnicas adicionales pueden añadirse en `sections[].text` y `concept`. Para un recorrido virtual, incorporar `virtualTour: 'https://...'`.
 
 ## 4. Agregar un proyecto
 
@@ -118,4 +118,8 @@ Abrir http://localhost:4173. Esta es una representación estática de revisión,
 
 ## Revisión previa a publicación
 
-Revisar en 390 px, 768 px y 1440 px; comprobar navegación y ausencia de desplazamiento horizontal; incorporar un render original y verificar el lightbox con clic, Tab, flechas y Escape; probar descarga con el PDF definitivo; verificar correo y LinkedIn; confirmar textos y completar el año de Hospital si corresponde. Las imágenes originales y el CV siguen pendientes.
+Revisar en 390 px, 768 px y 1440 px; comprobar navegación y ausencia de desplazamiento horizontal; incorporar un render original y verificar el lightbox con clic, Tab, flechas y Escape; probar descarga con el PDF definitivo; verificar correo y LinkedIn; confirmar textos y comprobar los PDF de Hospital El Tajibo. Los materiales de Lümna, Noble Crest y el CV siguen pendientes.
+
+## Documentos de Hospital El Tajibo
+
+Los PDF originales están en `public/documents/Hospital`. Sus enlaces, tamaños y descripciones se editan en `src/data/hospital.ts`, dentro de `documents`. Se abren a demanda; no se precargan. Conservan el material original completo y pesan aproximadamente 105 MB y 69 MB. El mayor archivo permanece por debajo del límite de 100 MiB de GitHub. La página inicial solo carga las imágenes necesarias, optimizadas con Next.js.
