@@ -1,8 +1,9 @@
 import { projects } from './projects.ts';
 import type { Project } from './projects.ts';
+import { lumnaEnglishCopy } from './lumna.en.ts';
 
 // Reviewed English website copy. Original drawings and PDF documents retain their original language.
-const translated: Record<string, { subtitle:string; type:string; studio:string; description:string; concept?:string; editorialTitle?:string; sections:[string,string,string[]][] }> = {
+const translated: Record<string, { subtitle:string; type:string; studio:string; description:string; concept?:string; editorialTitle?:string; dedication?:string; introduction?:string; sections:[string,string,string[]][] }> = {
   crefet: {
     subtitle:'Physical Rehabilitation and Therapeutic Training Centre',type:'Health and wellbeing',studio:'Architecture thesis · Graduation project',editorialTitle:'A space to recover movement.',
     description:'CREFET proposes an outpatient facility that brings assessment, physical rehabilitation, physical reconditioning and therapeutic training together in a continuous sequence. The project connects the different stages of recovery through spaces that are close to one another, accessible and progressively more demanding.',
@@ -30,14 +31,14 @@ const translated: Record<string, { subtitle:string; type:string; studio:string; 
       ['Care spaces','The visualisations show the emergency reception and treatment areas. These spaces form part of an academic design proposal and do not represent an operational healthcare facility.', ['Emergency reception','Treatment bays','Hospital treatment area','Inpatient care space']]
     ]
   },
-  lumna:{subtitle:'Architecture, experience and wellbeing',type:'Hospitality',studio:'Design Studio VII · Academic project',description:'A hotel project with a conceptual exploration inspired by the BRCA1 and BRCA2 genes and the relationship between architecture, spatial experience and user wellbeing.',concept:'The conceptual exploration draws on the BRCA1 and BRCA2 genes. The original diagrams will illustrate its architectural development.',sections:[]},
+  lumna:{...lumnaEnglishCopy,sections:lumnaEnglishCopy.sections as unknown as [string,string,string[]][]},
   'noble-crest':{subtitle:'Spaces for learning and exploration',type:'Education',studio:'Design Studio VI · Academic project',description:'An educational project organised around spaces for learning, science, art and sport.',sections:[]}
 };
 const pendingSections:[string,string[]][]=[['Concept and process',['Concept diagram']],['Site layout and floor plans',['Site plan','Architectural floor plan']],['Sections and elevations',['Architectural section','Elevation']],['Axonometric views and details',['Axonometric view','Construction detail']],['Spatial experience',['Exterior rendering','Interior rendering']]];
 const coverCopy:Record<string,[string,string]>={
   crefet:['CREFET · Boulevard-facing façade','Daytime rendering of CREFET showing a glass and exposed-concrete façade, palm trees and its urban frontage.'],
   hospital:['El Tajibo · Main façade','Rendering of Hospital El Tajibo with white building volumes, a glazed façade and palm trees in front of the building.'],
-  lumna:['Main view · Lümna Hotel','Original image of Lümna Hotel to be added.'],
+  lumna:['Main view · Lümna Hotel','Exterior rendering of Lümna Hotel with its complete white tower, bronze façade bands and tropical urban setting.'],
   'noble-crest':['Main view · Noble Crest Academy','Original image of Noble Crest Academy to be added.']
 };
 
@@ -47,7 +48,7 @@ export const englishProjects:Project[]=projects.map(project=>{
     cover:{...project.cover,caption:coverCopy[project.slug][0],alt:coverCopy[project.slug][1]},
     location:project.location?.replace('Distrito Municipal 12','Municipal District 12'),
     credits:project.credits?.map(credit=>({label:credit.label==='Autoría'?'Design authors':'Education',value:credit.value.replace(' y Nicole',' and Nicole').replace('Semestre II','Semester II')})),
-    documents:project.documents?.map((document,index)=>({...document,title:index?'Presentation board':'Complete architectural drawings',description:index?'Complete original presentation board · Spanish':'Original document · 12 pages · Spanish'})),
+    documents:project.documents?.map((document,index)=>({...document,title:index?'Presentation board':project.slug==='lumna'?'Complete drawings · 7 A1 sheets':'Complete architectural drawings',description:index?'Complete original presentation board · Spanish':project.slug==='lumna'?'7 portrait A1 sheets · 594 × 841 mm · Spanish':'Original document · 12 pages · Spanish'})),
     sections:project.sections.map((section,i)=>{
       const translatedSection=copy.sections[i];
       const captions=translatedSection?.[2]||pendingSections[i][1];

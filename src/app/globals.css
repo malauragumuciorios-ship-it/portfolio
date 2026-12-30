@@ -304,3 +304,5 @@ figcaption span { color:var(--muted); }
 .language-switch a[aria-current="page"] { color:var(--ink); text-decoration:underline; text-underline-offset:5px; }
 .language-switch span { color:var(--line); }
 @media(max-width:760px) { .site-header nav { order:2; } .language-switch { order:1; margin-left:auto; } }
+
+.project-overview .project-dedication { margin-top:28px; padding-top:20px; border-top:1px solid var(--line, #d4d2cb); font-style:italic; }

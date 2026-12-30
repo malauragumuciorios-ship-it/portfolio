@@ -1,5 +1,6 @@
 import { crefet } from './crefet.ts';
 import { hospital } from './hospital.ts';
+import { lumna } from './lumna.ts';
 export type ProjectImage = {
   src?: string;
   alt: string;
@@ -14,6 +15,7 @@ export type Project = {
   year?: string; type: string; location?: string; studio: string;
   description: string; concept?: string; cover: ProjectImage;
   sections: ProjectSection[]; virtualTour?: string; featured?: boolean; editorialTitle?: string;
+  dedication?: string; introduction?: string;
   credits?: { label: string; value: string }[];
   documents?: { title: string; src: string; description: string; sizeLabel: string }[];
 };
@@ -30,13 +32,7 @@ const technicalSections = (): ProjectSection[] => [
 export const projects: Project[] = [
   crefet,
   hospital,
-  {
-    slug: 'lumna', number: '03', name: 'LÜMNA HOTEL', subtitle: 'Arquitectura, experiencia y bienestar',
-    year: '2025', type: 'Hospitalidad', studio: 'Taller VII · Proyecto académico',
-    description: 'Proyecto hotelero con una exploración conceptual inspirada en los genes BRCA1 y BRCA2 y en la relación entre arquitectura, experiencia espacial y bienestar del usuario.',
-    concept: 'La exploración conceptual toma como referencia los genes BRCA1 y BRCA2. Los diagramas originales permitirán presentar su desarrollo arquitectónico.',
-    cover: pending('Vista principal · Lümna Hotel', 1400, 1700), sections: technicalSections(),
-  },
+  lumna,
   {
     slug: 'noble-crest', number: '04', name: 'NOBLE CREST ACADEMY', subtitle: 'Espacios para aprender y explorar',
     year: '2024', type: 'Educación', studio: 'Taller VI · Proyecto académico',
